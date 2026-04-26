@@ -1,19 +1,8 @@
-/**
- * KonsellingPage.tsx
- * Route: /konselling
- *
- * - role "guru"  → BimbinganKonseling (admin dashboard, light theme)
- * - role "siswa" → StudentHome
- * - no token/role → redirect /login
- */
-
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BimbinganKonseling } from './bimbinganKonselling';
 import StudentHome from './home';
 
-// Override dark colors dari BimbinganKonseling ke light theme
-// via CSS variable injection di wrapper
 const lightOverrideStyle = `
   .bk-light-wrapper {
     --bk-bg: #F2F0EC;
@@ -76,12 +65,12 @@ const KonsellingPage = () => {
 
   if (!token || !role) return null;
 
-  if (role === 'guru') {
+  if (['guru', 'admin', 'super_admin'].includes(role.toLowerCase())) {
     return (
       <>
         <style>{lightOverrideStyle}</style>
         <div className="bk-light-wrapper">
-          <div className="max-w-7xl mx-auto px-6 py-8">
+          <div className="max-w-screen mx-auto px-0 py-0">
             <BimbinganKonseling />
           </div>
         </div>

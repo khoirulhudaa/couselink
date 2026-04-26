@@ -10,7 +10,7 @@ import {
   Send,
   Sparkles,
 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import api from '../api/axios';
 
@@ -180,7 +180,6 @@ const LikertOption = ({
 const ResultScreen = ({ hasil, nama }: { hasil: HasilResponse; nama: string }) => {
   const navigate = useNavigate();
   const cfg = LEVEL_CONFIG[hasil.levelMasalah];
-  const barRef = useRef<HTMLDivElement>(null);
   const [barWidth, setBarWidth] = useState("0%");
 
   useEffect(() => {
@@ -320,7 +319,6 @@ const KerjakanKuis = () => {
   const soalList = kuis?.soal ?? [];
   const currentSoal = soalList[step];
   const totalSoal = soalList.length;
-  const progress = totalSoal > 0 ? ((step) / totalSoal) * 100 : 0;
   const isAnswered = currentSoal
     ? currentSoal.tipe === 'likert'
       ? jawaban[currentSoal.id] !== undefined

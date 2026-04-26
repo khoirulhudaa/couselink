@@ -5,6 +5,7 @@ import KonsellingPage from './pages/konsellingPage';
 import Login from './pages/login';
 import KerjakanKuis from './pages/workmanship';
 import './App.css'
+import ProfilePage from './pages/profile';
 
 // Komponen sederhana untuk proteksi route
 const PrivateRoute = ({ children }: { children: any }) => {
@@ -29,6 +30,12 @@ export function App() {
         <Route path="/bimbingan-konselling/riwayat" element={
           <PrivateRoute>
             <HistoryKuis />
+          </PrivateRoute>
+        } />
+
+        <Route path="/profile" element={
+          <PrivateRoute>
+            <ProfilePage />
           </PrivateRoute>
         } />
 
